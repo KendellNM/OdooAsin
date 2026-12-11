@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Inyectar clase isur-dark en body cuando usuario tiene dark mode -->
+        <template id="isur_layout_dark" name="ISUR Dark Mode Body Class" inherit_id="web.layout">
+            <xpath expr="//body" position="attributes">
+                <attribute name="t-att-class">(body_classname or '') + (' isur-dark' if request.env.user and request.env.user.sudo().isur_dark_mode else '')</attribute>
+            </xpath>
+        </template>
+
+        <!-- Reemplazar logo login con ISUR -->
+        <template id="isur_login_logo" name="ISUR Login Logo" inherit_id="web.login_layout">
+            <xpath expr="//div[hasclass('text-center')]/img" position="replace">
+                <img src="/isur_branding/static/src/img/isur_logo.svg" alt="ISUR" style="max-height:90px; max-width: 100%; width:auto"/>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

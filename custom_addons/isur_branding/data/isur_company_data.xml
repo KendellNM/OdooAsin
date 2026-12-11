@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Empresa ISUR S.A.C. (Peru) - datos placeholder -->
+        <record id="company_isur" model="res.company">
+            <field name="name">ISUR S.A.C.</field>
+            <field name="vat">20512345671</field>
+            <field name="country_id" ref="base.pe"/>
+            <field name="state_id" ref="base.state_pe_25"/>
+            <field name="currency_id" ref="base.PEN"/>
+            <field name="email">contacto@isur.pe</field>
+            <field name="phone">+51 1 234-5678</field>
+            <field name="website">https://www.isur.pe</field>
+            <field name="street">Av. Javier Prado Este 1234</field>
+            <field name="city">Lima</field>
+            <field name="zip">15046</field>
+            <field name="isur_primary_color">#E63946</field>
+            <field name="isur_accent_color">#F4A261</field>
+            <field name="isur_dark_mode_default" eval="False"/>
+            <!-- Skip IAP partner_autocomplete enrich (no internet en install) -->
+            <field name="iap_enrich_auto_done" eval="True"/>
+        </record>
+
+        <!-- Moneda PEN activa en empresa -->
+        <record id="base.PEN" model="res.currency">
+            <field name="active" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

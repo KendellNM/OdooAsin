@@ -1,0 +1,110 @@
+/* ISUR Backend - estilos especificos backend */
+
+.o_main_navbar {
+    background-color: $o-isur-dark !important;
+    border-bottom: 3px solid $o-isur-primary;
+
+    .o_menu_brand {
+        color: $o-isur-light;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+
+        &:hover {
+            color: $o-isur-accent;
+        }
+    }
+
+    .dropdown-toggle {
+        color: $o-isur-light;
+
+        &:hover {
+            color: $o-isur-accent;
+            background-color: rgba(244, 162, 97, 0.15);
+        }
+    }
+}
+
+/* Boton primario ISUR */
+.btn-primary {
+    background-color: $o-isur-primary;
+    border-color: $o-isur-primary-dark;
+
+    &:hover {
+        background-color: $o-isur-primary-dark;
+        border-color: $o-isur-primary-dark;
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(230, 57, 70, 0.25);
+    }
+}
+
+/* Boton acento ISUR */
+.btn-accent {
+    background-color: $o-isur-accent;
+    border-color: $o-isur-accent-dark;
+    color: $o-isur-dark;
+
+    &:hover {
+        background-color: $o-isur-accent-dark;
+        border-color: $o-isur-accent-dark;
+    }
+}
+
+/* Badge ISUR */
+.o_isur_badge {
+    background: linear-gradient(135deg, $o-isur-primary 0%, $o-isur-accent 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+/* Kanban cards ISUR */
+.o_kanban_view {
+    .o_kanban_record {
+        border-left: 3px solid $o-isur-primary;
+
+        &:hover {
+            border-left-color: $o-isur-accent;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.15);
+        }
+    }
+}
+
+/* Tabs y breadcrumbs */
+.o_breadcrumb {
+    background: linear-gradient(90deg, rgba(241, 250, 238, 0.5) 0%, rgba(244, 162, 97, 0.1) 100%);
+    border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+}
+
+/* Sidebar menu activo */
+.o_menu_sidebar {
+    .o_menu_entry_active {
+        border-left: 3px solid $o-isur-primary;
+        background-color: rgba(230, 57, 70, 0.08);
+        color: $o-isur-primary-dark;
+    }
+}
+
+/* Boton dark mode toggle en user menu */
+.o_user_menu_isur_toggle {
+    cursor: pointer;
+
+    .o_isur_toggle_icon {
+        font-size: 14px;
+        margin-right: 8px;
+    }
+}
+
+/* Header reportes PDF ISUR */
+.o_report_isur_header {
+    background: linear-gradient(90deg, $o-isur-primary 0%, $o-isur-accent 100%);
+    color: white;
+    padding: 12px 20px;
+
+    h1, h2, h3 {
+        color: white;
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Footer ISUR custom en portal -->
+        <template id="isur_portal_footer" name="ISUR Portal Footer" inherit_id="portal.frontend_layout">
+            <xpath expr="//*[hasclass('o_footer_copyright_name')]" position="replace">
+                <span class="o_footer_copyright_name me-2">
+                    ISUR S.A.C. - RUC 20512345671 - Lima, Peru
+                </span>
+            </xpath>
+        </template>
+    </data>
+</odoo>

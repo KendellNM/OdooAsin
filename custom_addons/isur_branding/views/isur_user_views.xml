@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Heredar preferencias usuario: anadir toggle dark mode + departamento -->
+        <record id="view_users_form_isur" model="ir.ui.view">
+            <field name="name">res.users.form.isur</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <group string="ISUR">
+                        <field name="isur_department_group"/>
+                        <field name="isur_dark_mode"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Accion para toggle dark mode via menu usuario -->
+        <record id="action_toggle_dark_mode" model="ir.actions.act_window">
+            <field name="name">Toggle ISUR Dark Mode</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">form</field>
+            <field name="res_id" eval="ref('base.user_root')"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

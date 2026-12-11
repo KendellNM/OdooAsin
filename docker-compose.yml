@@ -1,0 +1,76 @@
+# ISUR Odoo Stack - backend + frontend + base de datos separados
+# Uso:
+#   1. Editar .env con passwords seguros
+#   2. docker compose up -d
+#   3. Esperar a que DB inicialice (ver logs)
+#   4. Instalar modulo: docker compose exec backend odoo -c /etc/odoo/odoo.conf -d isur_db -i isur_branding --without-demo=True --stop-after-init
+#   5. Acceder: http://localhost (nginx) o http://localhost:8069 (backend directo)
+
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: isur_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-isur_db}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD en .env}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - isur_db_data:/var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo} -d ${POSTGRES_DB:-isur_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - isur_net
+
+  backend:
+    image: odoo:18.0
+    container_name: isur_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: ${POSTGRES_USER:-odoo}
+      PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD en .env}
+      MASTER_PASSWORD: ${MASTER_PASSWORD:?definir MASTER_PASSWORD en .env}
+    volumes:
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./custom_addons:/mnt/extra-addons:ro
+      - isur_backend_data:/var/lib/odoo
+      - isur_backend_sessions:/var/lib/odoo/sessions
+    ports:
+      - "8069:8069"
+      - "8072:8072"
+    networks:
+      - isur_net
+
+  frontend:
+    image: nginx:alpine
+    container_name: isur_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+      - isur_nginx_logs:/var/log/nginx
+    ports:
+      - "80:80"
+    networks:
+      - isur_net
+
+volumes:
+  isur_db_data:
+  isur_backend_data:
+  isur_backend_sessions:
+  isur_nginx_logs:
+
+networks:
+  isur_net:
+    driver: bridge

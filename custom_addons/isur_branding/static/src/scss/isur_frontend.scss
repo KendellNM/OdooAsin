@@ -1,0 +1,139 @@
+/* ISUR Frontend - login + portal + website */
+
+/* ========== LOGIN PAGE ========== */
+html, body.bg-100, .o_web_login {
+    background: linear-gradient(135deg, #1D3557 0%, #2A4A7F 50%, #1D3557 100%) !important;
+    min-height: 100vh;
+
+    .container.py-5 {
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .card, .oe_login_card {
+        border: 0 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 20px 60px rgba(29, 53, 87, 0.4), 0 0 0 1px rgba(230, 57, 70, 0.1) !important;
+        overflow: hidden;
+        background: #ffffff !important;
+
+        .card-body {
+            padding: 2.5rem 2rem !important;
+        }
+
+        .text-center.pb-3.border-bottom {
+            border-bottom-color: rgba(230, 57, 70, 0.2) !important;
+            padding-bottom: 1.5rem !important;
+            margin-bottom: 1.5rem !important;
+
+            img {
+                max-height: 80px;
+                max-width: 100%;
+                width: auto;
+            }
+        }
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #E63946 0%, #C42836 100%) !important;
+        border: 0 !important;
+        padding: 10px 24px !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.5px !important;
+        color: #fff !important;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: linear-gradient(135deg, #C42836 0%, #A02030 100%) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+        }
+    }
+
+    .form-control {
+        border-radius: 8px !important;
+        border: 1px solid #DDE1E6 !important;
+        padding: 10px 14px !important;
+        font-size: 14px !important;
+        transition: border-color 0.2s;
+
+        &:focus {
+            border-color: #E63946 !important;
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15) !important;
+        }
+    }
+
+    label {
+        font-weight: 600 !important;
+        font-size: 13px !important;
+        color: #1D3557 !important;
+        margin-bottom: 6px !important;
+    }
+
+    .text-center.small.mt-4.pt-3.border-top {
+        border-top-color: rgba(230, 57, 70, 0.15) !important;
+
+        a {
+            color: #E63946 !important;
+            font-weight: 500 !important;
+
+            &:hover {
+                color: #C42836 !important;
+            }
+        }
+    }
+}
+
+/* ========== PORTAL ========== */
+.o_portal {
+    .o_portal_navbar {
+        background: linear-gradient(90deg, #1D3557 0%, #E63946 100%);
+        color: white;
+
+        .navbar-brand {
+            color: #FFD166;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+
+            &:hover {
+                color: #F4A261;
+            }
+        }
+    }
+}
+
+footer {
+    .o_isur_footer_brand {
+        background: #1D3557;
+        color: #F1FAEE;
+        padding: 40px 0;
+
+        a {
+            color: #F4A261;
+
+            &:hover {
+                color: #FFD166;
+            }
+        }
+    }
+}
+
+.btn-primary, .btn-info {
+    background-color: #E63946;
+    border-color: #C42836;
+
+    &:hover {
+        background-color: #C42836;
+    }
+}
+
+/* Powered by Odoo - ocultar */
+a[href*="odoo.com"] {
+    opacity: 0.5;
+    font-size: 11px;
+}

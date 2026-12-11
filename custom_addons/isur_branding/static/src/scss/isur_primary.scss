@@ -1,0 +1,43 @@
+/* ISUR Branding - Primary Variables
+   Paleta: amarillo + rojo profesional
+   Primary:   #E63946 rojo corporativo
+   Accent:    #F4A261 ambar/dorado
+   Dark:      #1D3557 textos/header
+   Light:     #F1FAEE fondos
+*/
+
+$o-isur-primary: #E63946;
+$o-isur-primary-dark: #C42836;
+$o-isur-primary-light: #F26B79;
+$o-isur-accent: #F4A261;
+$o-isur-accent-dark: #D88840;
+$o-isur-dark: #1D3557;
+$o-isur-light: #F1FAEE;
+$o-isur-yellow: #FFD166;
+$o-isur-warning: #FFB703;
+
+/* Override Odoo primary variables */
+$o-brand-primary: $o-isur-primary;
+$o-brand-secondary: $o-isur-accent;
+$o-brand-odoo: $o-isur-primary;
+
+/* Component color overrides */
+$o-primary-color: $o-isur-primary;
+$o-secondary-color: $o-isur-accent;
+
+/* Botones primarios */
+$o-btn-primary-bg: $o-isur-primary;
+$o-btn-primary-border: $o-isur-primary-dark;
+$o-btn-primary-hover-bg: $o-isur-primary-dark;
+$o-btn-primary-hover-border: $o-isur-primary-dark;
+
+/* Links */
+$link-color: $o-isur-primary;
+$link-hover-color: $o-isur-primary-dark;
+
+/* Navbar */
+$o-navbar-bg: $o-isur-dark;
+$o-navbar-color: $o-isur-light;
+
+/* Tipografia */
+$font-family-sans-serif: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;

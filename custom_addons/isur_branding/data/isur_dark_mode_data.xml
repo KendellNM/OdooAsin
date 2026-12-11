@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Configuracion por defecto: activar dark mode en preferencias de configuracion -->
+        <record id="base.default_user" model="res.users">
+            <field name="isur_dark_mode" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80" role="img" aria-label="ISUR">
+  <defs>
+    <linearGradient id="isurGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#F4A261"/>
+    </linearGradient>
+    <linearGradient id="isurGradYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#F4A261"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bloque decorativo izquierdo -->
+  <rect x="0" y="10" width="14" height="60" rx="3" fill="url(#isurGrad)"/>
+  <rect x="18" y="10" width="6" height="60" rx="2" fill="#FFD166" opacity="0.85"/>
+
+  <!-- Wordmark ISUR -->
+  <text x="36" y="56" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="2" fill="#1D3557">
+    <tspan fill="url(#isurGrad)">IS</tspan><tspan fill="#1D3557">UR</tspan>
+  </text>
+
+  <!-- Subline tag -->
+  <text x="36" y="73" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="500" letter-spacing="4" fill="#F4A261" opacity="0.85">
+    S.A.C.
+  </text>
+</svg>

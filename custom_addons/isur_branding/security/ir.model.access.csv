@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_isur_company_user,res.company.isur.user,model_res_company,base.group_user,1,0,0,0
+access_isur_company_manager,res.company.isur.manager,model_res_company,base.group_system,1,1,0,0
+access_isur_users_dark,res.users.isur.dark,model_res_users,base.group_user,1,1,1,0

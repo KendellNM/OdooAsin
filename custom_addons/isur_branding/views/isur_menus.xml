@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Menu raiz ISUR -->
+        <menuitem id="menu_isur_root"
+                  name="ISUR"
+                  web_icon="isur_branding,static/src/img/isur_logo.svg"
+                  groups="group_isur_finanzas,group_isur_rrhh,group_isur_direccion,group_isur_ingenieros,group_isur_trainees"
+                  sequence="10"/>
+
+        <!-- Submenu Finanzas -->
+        <menuitem id="menu_isur_finanzas"
+                  name="Finanzas"
+                  parent="menu_isur_root"
+                  groups="group_isur_finanzas,group_isur_direccion"
+                  sequence="10"/>
+        <menuitem id="menu_isur_finanzas_invoices"
+                  name="Facturas"
+                  parent="menu_isur_finanzas"
+                  action="account.action_move_out_invoice_type"
+                  sequence="10"/>
+        <menuitem id="menu_isur_finanzas_bills"
+                  name="Facturas Proveedor"
+                  parent="menu_isur_finanzas"
+                  action="account.action_move_in_invoice_type"
+                  sequence="20"/>
+        <menuitem id="menu_isur_finanzas_expenses"
+                  name="Gastos"
+                  parent="menu_isur_finanzas"
+                  action="hr_expense.hr_expense_actions_all"
+                  sequence="30"/>
+
+        <!-- Submenu RRHH -->
+        <menuitem id="menu_isur_rrhh"
+                  name="RRHH"
+                  parent="menu_isur_root"
+                  groups="group_isur_rrhh,group_isur_direccion"
+                  sequence="20"/>
+        <menuitem id="menu_isur_rrhh_employees"
+                  name="Empleados"
+                  parent="menu_isur_rrhh"
+                  action="hr.open_view_employee_list"
+                  sequence="10"/>
+        <menuitem id="menu_isur_rrhh_contracts"
+                  name="Contratos"
+                  parent="menu_isur_rrhh"
+                  action="hr_contract.action_hr_contract"
+                  sequence="20"/>
+        <menuitem id="menu_isur_rrhh_attendance"
+                  name="Asistencia"
+                  parent="menu_isur_rrhh"
+                  action="hr_attendance.hr_attendance_action"
+                  sequence="30"/>
+        <menuitem id="menu_isur_rrhh_holidays"
+                  name="Vacaciones"
+                  parent="menu_isur_rrhh"
+                  action="hr_holidays.hr_leave_action_new_request"
+                  sequence="40"/>
+
+        <!-- Submenu Direccion -->
+        <menuitem id="menu_isur_direccion"
+                  name="Direccion"
+                  parent="menu_isur_root"
+                  groups="group_isur_direccion"
+                  sequence="30"/>
+        <menuitem id="menu_isur_direccion_crm"
+                  name="CRM"
+                  parent="menu_isur_direccion"
+                  action="crm.crm_lead_action_pipeline"
+                  sequence="10"/>
+        <menuitem id="menu_isur_direccion_sales"
+                  name="Ventas"
+                  parent="menu_isur_direccion"
+                  action="sale.action_orders"
+                  sequence="20"/>
+        <menuitem id="menu_isur_direccion_dashboard"
+                  name="Dashboard Consolidado"
+                  parent="menu_isur_direccion"
+                  action="board.open_board_my_dash_action"
+                  sequence="30"/>
+
+        <!-- Submenu Ingenieros -->
+        <menuitem id="menu_isur_ingenieros"
+                  name="Ingenieria"
+                  parent="menu_isur_root"
+                  groups="group_isur_ingenieros,group_isur_direccion"
+                  sequence="40"/>
+        <menuitem id="menu_isur_ingenieros_projects"
+                  name="Proyectos"
+                  parent="menu_isur_ingenieros"
+                  action="project.open_view_project_all"
+                  sequence="10"/>
+        <menuitem id="menu_isur_ingenieros_tasks"
+                  name="Tareas"
+                  parent="menu_isur_ingenieros"
+                  action="project.action_view_task"
+                  sequence="20"/>
+        <menuitem id="menu_isur_ingenieros_timesheets"
+                  name="Timesheets"
+                  parent="menu_isur_ingenieros"
+                  action="hr_timesheet.act_hr_timesheet_line"
+                  sequence="30"/>
+
+        <!-- Submenu Trainees (solo lectura, subset) -->
+        <menuitem id="menu_isur_trainees"
+                  name="Trainees"
+                  parent="menu_isur_root"
+                  groups="group_isur_trainees,group_isur_ingenieros"
+                  sequence="50"/>
+        <menuitem id="menu_isur_trainees_tasks"
+                  name="Mis Tareas"
+                  parent="menu_isur_trainees"
+                  action="project.action_view_task"
+                  sequence="10"/>
+        <menuitem id="menu_isur_trainees_timesheets"
+                  name="Mis Timesheets"
+                  parent="menu_isur_trainees"
+                  action="hr_timesheet.act_hr_timesheet_line"
+                  sequence="20"/>
+
+    </data>
+</odoo>

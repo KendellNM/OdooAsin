@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Usuario demo Finanzas -->
+        <record id="user_isur_finanzas" model="res.users">
+            <field name="name">Ana Finanzas</field>
+            <field name="login">finanzas@isur.pe</field>
+            <field name="email">finanzas@isur.pe</field>
+            <field name="company_id" ref="company_isur"/>
+            <field name="company_ids" eval="[(4, ref('company_isur'))]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_isur_finanzas')])]"/>
+            <field name="isur_department_group">finanzas</field>
+            <field name="isur_dark_mode" eval="False"/>
+        </record>
+
+        <!-- Usuario demo RRHH -->
+        <record id="user_isur_rrhh" model="res.users">
+            <field name="name">Rosa RRHH</field>
+            <field name="login">rrhh@isur.pe</field>
+            <field name="email">rrhh@isur.pe</field>
+            <field name="company_id" ref="company_isur"/>
+            <field name="company_ids" eval="[(4, ref('company_isur'))]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_isur_rrhh')])]"/>
+            <field name="isur_department_group">rrhh</field>
+        </record>
+
+        <!-- Usuario demo Direccion -->
+        <record id="user_isur_direccion" model="res.users">
+            <field name="name">Diego Direccion</field>
+            <field name="login">direccion@isur.pe</field>
+            <field name="email">direccion@isur.pe</field>
+            <field name="company_id" ref="company_isur"/>
+            <field name="company_ids" eval="[(4, ref('company_isur'))]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_isur_direccion')])]"/>
+            <field name="isur_department_group">direccion</field>
+        </record>
+
+        <!-- Usuario demo Ingenieros -->
+        <record id="user_isur_ingenieros" model="res.users">
+            <field name="name">Ivan Ingeniero</field>
+            <field name="login">ingenieria@isur.pe</field>
+            <field name="email">ingenieria@isur.pe</field>
+            <field name="company_id" ref="company_isur"/>
+            <field name="company_ids" eval="[(4, ref('company_isur'))]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_isur_ingenieros')])]"/>
+            <field name="isur_department_group">ingenieros</field>
+        </record>
+
+        <!-- Usuario demo Trainees -->
+        <record id="user_isur_trainees" model="res.users">
+            <field name="name">Tania Trainee</field>
+            <field name="login">trainee@isur.pe</field>
+            <field name="email">trainee@isur.pe</field>
+            <field name="company_id" ref="company_isur"/>
+            <field name="company_ids" eval="[(4, ref('company_isur'))]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_isur_trainees')])]"/>
+            <field name="isur_department_group">trainees</field>
+        </record>
+
+        <!-- Contrasenas placeholder: odoo CLI las setea, o se resetean via UI.
+             Para uso inicial, asignar password via:
+             docker compose exec backend odoo shell -d isur_db
+             > env['res.users'].search([('login','like','@isur.pe')]).write({'password':'isur2026'}) -->
+
+    </data>
+</odoo>

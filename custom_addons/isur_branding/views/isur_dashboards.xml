@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Dashboard Finanzas (vista kanban consolidada) -->
+        <record id="action_isur_dashboard_finanzas" model="ir.actions.act_window">
+            <field name="name">Dashboard Finanzas ISUR</field>
+            <field name="res_model">account.move</field>
+            <field name="view_mode">kanban,tree,form,pivot,graph</field>
+            <field name="domain">[('move_type', 'in', ['out_invoice', 'in_invoice'])]</field>
+            <field name="context">{'default_move_type': 'out_invoice'}</field>
+            <field name="groups_id" eval="[(4, ref('group_isur_finanzas')), (4, ref('group_isur_direccion'))]"/>
+        </record>
+
+        <!-- Dashboard RRHH -->
+        <record id="action_isur_dashboard_rrhh" model="ir.actions.act_window">
+            <field name="name">Dashboard RRHH ISUR</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="groups_id" eval="[(4, ref('group_isur_rrhh')), (4, ref('group_isur_direccion'))]"/>
+        </record>
+
+        <!-- Dashboard Ingenieria -->
+        <record id="action_isur_dashboard_ingenieria" model="ir.actions.act_window">
+            <field name="name">Dashboard Ingenieria ISUR</field>
+            <field name="res_model">project.project</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="groups_id" eval="[(4, ref('group_isur_ingenieros')), (4, ref('group_isur_direccion'))]"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,134 @@
+/* ISUR Dark Mode - tema oscuro */
+
+body.isur-dark, .isur-dark {
+    --isur-bg: #0F1419;
+    --isur-bg-alt: #1A1F26;
+    --isur-surface: #232930;
+    --isur-text: #E8EAED;
+    --isur-text-muted: #9AA0A6;
+    --isur-border: #2D333A;
+    --isur-primary: #E63946;
+    --isur-accent: #F4A261;
+
+    background-color: var(--isur-bg) !important;
+    color: var(--isur-text);
+
+    .o_main_navbar,
+    .o_control_panel,
+    .o_content,
+    .o_form_view,
+    .o_list_view,
+    .o_kanban_view,
+    .o_search_panel {
+        background-color: var(--isur-bg-alt);
+        color: var(--isur-text);
+        border-color: var(--isur-border);
+    }
+
+    .o_main_navbar {
+        background-color: #161B22 !important;
+        border-bottom: 3px solid var(--isur-primary);
+
+        .o_menu_brand,
+        .dropdown-toggle {
+            color: var(--isur-text);
+
+            &:hover {
+                color: var(--isur-accent);
+                background-color: rgba(244, 162, 97, 0.1);
+            }
+        }
+    }
+
+    .o_kanban_view .o_kanban_record {
+        background-color: var(--isur-surface);
+        border-left: 3px solid var(--isur-primary);
+        color: var(--isur-text);
+
+        &:hover {
+            border-left-color: var(--isur-accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+    }
+
+    .o_list_view {
+        .o_list_row {
+            background-color: var(--isur-surface);
+            color: var(--isur-text);
+
+            &:hover {
+                background-color: var(--isur-bg-alt);
+            }
+        }
+
+        .o_list_table thead th {
+            background-color: var(--isur-bg-alt);
+            color: var(--isur-text);
+            border-bottom: 2px solid var(--isur-primary);
+        }
+    }
+
+    .o_form_view {
+        .o_form_sheet_bg {
+            background-color: var(--isur-surface);
+
+            .o_form_sheet {
+                background-color: var(--isur-bg-alt);
+                color: var(--isur-text);
+                border-color: var(--isur-border);
+            }
+        }
+
+        .o_field_widget label {
+            color: var(--isur-text-muted);
+        }
+
+        input, textarea, select, .o_input {
+            background-color: var(--isur-bg);
+            color: var(--isur-text);
+            border-color: var(--isur-border);
+
+            &:focus {
+                border-color: var(--isur-primary);
+                box-shadow: 0 0 0 0.2rem rgba(230, 57, 70, 0.3);
+            }
+        }
+    }
+
+    .btn-primary {
+        background-color: var(--isur-primary);
+        border-color: var(--isur-primary);
+
+        &:hover {
+            background-color: #B22232;
+            border-color: #B22232;
+        }
+    }
+
+    .btn-secondary {
+        background-color: var(--isur-surface);
+        border-color: var(--isur-border);
+        color: var(--isur-text);
+
+        &:hover {
+            background-color: var(--isur-bg-alt);
+        }
+    }
+
+    .o_control_panel .o_searchview,
+    .o_control_panel .o_facets {
+        background-color: var(--isur-surface);
+        color: var(--isur-text);
+        border-color: var(--isur-border);
+    }
+
+    .modal-content {
+        background-color: var(--isur-bg-alt);
+        color: var(--isur-text);
+    }
+
+    .o_chat_tab, .o_mail_thread {
+        background-color: var(--isur-bg-alt);
+        color: var(--isur-text);
+    }
+}
